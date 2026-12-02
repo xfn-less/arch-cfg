@@ -1,0 +1,15 @@
+[Unit]
+Description=Mihomo proxy
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+ExecStart=/usr/bin/mihomo -d /var/lib/mihomo -f /home/xfn/arch-work/xray-config/mihomo-config.yaml
+StateDirectory=mihomo
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target
