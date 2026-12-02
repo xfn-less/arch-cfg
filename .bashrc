@@ -54,7 +54,7 @@ alias tree='tree -a -I .git'
 
 alias ld='ls -Alh --color=auto'
 alias gl='git clone --depth=1'
-alias cfg='git --git-dir="$HOME/.cfg" --work-tree="$HOME"'
+alias cfg='git -c status.short=true -c status.branch=true --git-dir="$HOME/.cfg" --work-tree="$HOME"'
 alias cfgtree='cfg ls-files | tree -a --fromfile .'
 
 # 包管理选择器：Tab 多选、Enter 确认、Esc 取消；已装的包标 *。
