@@ -45,6 +45,13 @@ set -o noclobber
 # 默认文本编辑器和常用短命令。
 export EDITOR=vis VISUAL=vis
 
+# 交互式文件操作：覆盖/删除前询问；复制、移动时显示实际动作。
+alias cp='cp -iv'
+alias mv='mv -iv'
+alias rm='rm -i'
+# 显示隐藏文件，但不展开 Git 元数据目录。
+alias tree='tree -a -I .git'
+
 alias ld='ls -Alh --color=auto'
 alias gl='git clone --depth=1'
 alias cfg='git --git-dir="$HOME/.cfg" --work-tree="$HOME"'
