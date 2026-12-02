@@ -1,35 +1,35 @@
 # arch-cfg
 
-Bare Git repository: `~/.cfg`; working tree: `~`; remote: `git@github.com:xfn-less/arch-cfg.git`. `cfg` and `cfgtree` are aliases in `~/.bashrc`. Run path-based Git commands from `~` so paths below are relative to home. `status.showUntrackedFiles no` only hides untracked files from status; it does not ignore them.
+裸 Git 仓库在 `~/.cfg`，工作区是家目录 `~`，远端是 `git@github.com:xfn-less/arch-cfg.git`。`cfg` 和 `cfgtree` 是 `~/.bashrc` 里的别名。下面带路径的 Git 命令从 `~` 执行，路径都相对于家目录。`status.showUntrackedFiles no` 只是让状态列表不显示未跟踪文件，**并没有忽略它们**。
 
-## Day-to-day Git workflow
+## 日常工作流
 
-Edit tracked home files in place; no copy or install step:
+用户配置直接编辑正在使用的文件，不用复制或运行安装脚本：
 
 ```sh
 cd ~
 cfg status -sb
 cfg diff
-cfg add -u                 # changes/deletions to tracked files only
-cfg diff --cached         # review before committing
-cfg commit -m 'Describe change'
+cfg add -u                 # 只暂存已跟踪文件的修改和删除
+cfg diff --cached         # 提交前检查暂存内容
+cfg commit -m '说明这次修改'
 cfg push
 ```
 
-New file: `cfg add .config/app/config.toml` (explicit path). To see hidden untracked files in a specific directory: `cfg status -uall -- .config/app/`. Avoid `cfg add .` or `cfg add -A` with no path: the working tree is your entire home directory.
+第一次纳入新文件：`cfg add .config/app/config.toml`。临时查看某目录下隐藏的未跟踪文件：`cfg status -uall -- .config/app/`。工作区是整个家目录，**不要使用不带具体路径的 `cfg add .` 或 `cfg add -A`**，以免加入无关文件。
 
-Move a tracked file with `cfg mv old/path new/path`; it moves and stages both sides. If already moved with `mv`, **before committing** use `cfg add -A -- old/path new/path`; after `cfg add -u` has staged the deletion, also `cfg add new/path`. If the deletion was already committed, add the new path in another commit. After moving scripts, fix any relative paths inside them and references in this README.
+移动已跟踪文件用 `cfg mv 旧路径 新路径`，移动和暂存一步完成。如果已经用普通 `mv` 移动，**提交前**执行 `cfg add -A -- 旧路径 新路径`；如果先用了 `cfg add -u` 暂存旧路径的删除，还要 `cfg add 新路径`。若删除已经提交，就另行提交新路径。移动脚本后，记得更新脚本内的相对路径及本文中的命令。
 
-`cfgtree` displays only tracked files; `tree -a -I '.git'` displays actual files including dotfiles but hides `.git` directories. The old `~/arch-config/backup-push.sh` targets the old repository and is not used for this bare repo.
+`cfgtree` 只显示仓库跟踪的配置；`tree -a -I '.git'` 显示当前目录的实际文件（包括隐藏文件，但不显示 `.git` 目录）。旧的 `~/arch-config/backup-push.sh` 只操作旧仓库，不能用来备份这个裸仓库。
 
-## System configuration
+## 系统配置
 
-Home files in this Git repository are edited in place. The files here are copies for root-owned locations; edit these sources and run only the relevant script again:
+`/etc` 等需要 root 权限的位置仍需保留一份源文件。修改本目录中的源文件后，只重跑对应的脚本；**脚本不会自动执行**：
 
 ```sh
-sh ~/.local/share/arch-cfg/privacy/apply-privacy.sh  # camera rules + WirePlumber mic rule; reboot for driver blacklist
-sh ~/.local/share/arch-cfg/kanata/apply-kanata.sh   # checks keymaps, then restarts keyboards; keep a fallback input method
-sh ~/.local/share/arch-cfg/mihomo/apply-mihomo.sh   # uses private config from ~/arch-work/xray-config/
+sh ~/.local/share/arch-cfg/privacy/apply-privacy.sh  # 摄像头规则和 WirePlumber 麦克风规则；驱动黑名单需重启生效
+sh ~/.local/share/arch-cfg/kanata/apply-kanata.sh    # 检查键位配置并重启键盘服务；先留好备用输入方式
+sh ~/.local/share/arch-cfg/mihomo/apply-mihomo.sh    # 私有配置仍来自 ~/arch-work/xray-config/
 ```
 
-Install the needed packages and private Mihomo configuration separately before running these scripts. They do not install an OS, create users, or manage secrets. Vis, msi-fan, and the inactive keyd fallback stay in the old `arch-config` repository.
+运行前需另行安装所需软件包并准备 Mihomo 私有配置。这些脚本不安装整个系统、不创建用户、不管理密钥。Vis、msi-fan 和未启用的 keyd 回退配置仍留在旧 `arch-config` 仓库。
