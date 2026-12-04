@@ -52,7 +52,10 @@ alias rm='rm -i'
 # 显示隐藏文件，但不展开 Git 元数据目录。
 alias tree='tree -a -I .git'
 
-alias ld='ls -Alh --color=auto'
+# 日常列表显示隐藏文件、目录优先，跳过 .git；eza 的 -T/-R 可递归显示。
+alias ls='eza -a -I .git --group-directories-first'
+alias ld='ls -l'
+alias lt='ls -T -L 2'
 alias gl='git clone --depth=1'
 alias cfg='git --git-dir="$HOME/.cfg" --work-tree="$HOME"'
 alias cfgtree='cfg ls-files | tree -aC --fromfile .'
