@@ -42,4 +42,4 @@ sh ~/arch-cfg/keyd/apply-keyd.sh        # 检查三份键位配置、安装 Vial
 sh ~/arch-cfg/mihomo/apply-mihomo.sh    # 私有配置仍来自 ~/arch-work/xray-config/
 ```
 
-运行前需另行安装所需软件包并准备 Mihomo 私有配置。这些脚本不安装整个系统、不创建用户、不管理密钥。键盘现在使用 keyd；`~/arch-cfg/keyd/` 是键位与 Vial 规则的源文件。重装笔记在 `~/arch-cfg/arch-iso-install.md`；msi-fan 资料在 `~/arch-cfg/msi-fan/`。Vis 仍是现用配置，但尚未纳入这个裸仓库。
+运行前需另行安装所需软件包并准备 Mihomo 私有配置。这些脚本不安装整个系统、不创建用户、不管理密钥。键盘现在使用 keyd；`~/arch-cfg/keyd/` 是键位与 Vial 规则的源文件。重装笔记在 `~/arch-cfg/arch-iso-install.md`；msi-fan 资料在 `~/arch-cfg/msi-fan/`。Vis（`~/.config/vis/`）和 Mako（`~/.config/mako/config`）直接跟踪现用文件。

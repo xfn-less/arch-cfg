@@ -1,0 +1,46 @@
+# Quiet, compact desktop notifications on the focused display.
+font=WenQuanYi Micro Hei 11
+anchor=top-right
+layer=top
+width=350
+height=120
+outer-margin=16
+margin=7
+padding=12
+border-size=1
+border-radius=10
+background-color=#24211F
+text-color=#F5EFE8
+border-color=#534B43
+progress-color=over #DEC08544
+max-icon-size=32
+icon-border-radius=6
+format=<b>%s</b>\n%b
+
+max-visible=3
+max-history=30
+group-by=app-name,summary
+# Keep ordinary popups from lingering even if an app requests no timeout.
+ignore-timeout=1
+default-timeout=6000
+on-button-left=invoke-default-action
+on-button-right=dismiss
+on-button-middle=dismiss-group
+
+[urgency=low]
+default-timeout=3000
+
+[app-name=Pi urgency=normal]
+border-color=#BFA779
+default-timeout=4000
+
+[urgency=critical]
+border-color=#E98273
+default-timeout=0
+
+# Toggle with: makoctl mode -t do-not-disturb
+[mode=do-not-disturb]
+invisible=1
+
+[mode=do-not-disturb urgency=critical]
+invisible=0
