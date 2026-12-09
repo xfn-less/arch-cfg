@@ -30,14 +30,16 @@ cfg push
 
 常用的 `rg`（搜索文本）、`fzf`（模糊选择）已安装。不要为了“替换”而把 `grep`、`find`、`cat` 等全局改成别名：参数和输出不完全兼容，尤其容易影响复制来的命令。新工具可以先用自己的名字熟悉，再决定是否需要快捷别名。
 
+Emacs 和 Neovim 配置从旧仓库 `8317e4b` 恢复到 `~/.config/emacs/`、`~/.config/nvim/`，由本裸仓库直接跟踪；已安装 `emacs-wayland` 和 `neovim`。插件及部分外部工具仍需按编辑器配置另外准备。
+
 ## 系统配置
 
 `/etc` 等需要 root 权限的位置仍需保留一份源文件。修改本目录中的源文件后，只重跑对应的脚本；**脚本不会自动执行**：
 
 ```sh
 sh ~/.local/share/arch-cfg/privacy/apply-privacy.sh  # 摄像头规则和 WirePlumber 麦克风规则；驱动黑名单需重启生效
-sh ~/.local/share/arch-cfg/kanata/apply-kanata.sh    # 检查键位配置并重启键盘服务；先留好备用输入方式
+sh ~/.local/share/arch-cfg/keyd/apply-keyd.sh      # 检查三份键位配置、安装 Vial 规则并重启 keyd；先留好鼠标/触摸板
 sh ~/.local/share/arch-cfg/mihomo/apply-mihomo.sh    # 私有配置仍来自 ~/arch-work/xray-config/
 ```
 
-运行前需另行安装所需软件包并准备 Mihomo 私有配置。这些脚本不安装整个系统、不创建用户、不管理密钥。Vis、msi-fan 和未启用的 keyd 回退配置仍留在旧 `arch-config` 仓库。
+运行前需另行安装所需软件包并准备 Mihomo 私有配置。这些脚本不安装整个系统、不创建用户、不管理密钥。键盘现在使用 keyd；`~/.local/share/arch-cfg/keyd/` 是三份键位文件与 Vial udev 规则的源文件，脚本会短暂重启键盘服务。Vis 和 msi-fan 暂不迁移。
