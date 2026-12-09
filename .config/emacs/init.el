@@ -176,7 +176,8 @@
 
 ;;(require 'bracket-content-flash)
 ;;(bracket-content-flash-mode 1)
-(require 'my-pyisearch)
+(when (require 'pinyinlib nil t)
+  (require 'my-pyisearch))
 
 (define-key isearch-mode-map (kbd "DEL") #'isearch-del-char)
 (define-key isearch-mode-map (kbd "C-g") #'isearch-cancel)

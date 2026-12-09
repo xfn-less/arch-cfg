@@ -30,7 +30,7 @@ cfg push
 
 常用的 `rg`（搜索文本）、`fzf`（模糊选择）已安装。不要为了“替换”而把 `grep`、`find`、`cat` 等全局改成别名：参数和输出不完全兼容，尤其容易影响复制来的命令。新工具可以先用自己的名字熟悉，再决定是否需要快捷别名。
 
-Emacs 和 Neovim 配置从旧仓库 `8317e4b` 恢复到 `~/.config/emacs/`、`~/.config/nvim/`，由本裸仓库直接跟踪；已安装 `emacs-wayland` 和 `neovim`。插件及部分外部工具仍需按编辑器配置另外准备。
+Emacs 和 Neovim 配置从旧仓库 `8317e4b` 恢复到 `~/.config/emacs/`、`~/.config/nvim/`，由本裸仓库直接跟踪；已安装 `emacs-wayland` 和 `neovim`。Neovim 首次启动会联网安装插件；Emacs 缺少插件时先使用内置功能，不在启动时自动联网，需联网后自行安装所需包（尤其 `pinyinlib`）。格式化器和语言服务器也需按需安装。
 
 ## 系统配置
 
