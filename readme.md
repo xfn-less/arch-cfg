@@ -20,7 +20,7 @@ cfg push
 
 移动已跟踪文件用 `cfg mv 旧路径 新路径`，移动和暂存一步完成。如果已经用普通 `mv` 移动，**提交前**执行 `cfg add -A -- 旧路径 新路径`；如果先用了 `cfg add -u` 暂存旧路径的删除，还要 `cfg add 新路径`。若删除已经提交，就另行提交新路径。移动脚本后，记得更新脚本内的相对路径及本文中的命令。
 
-`cfgtree` 只显示仓库跟踪的配置；普通 `tree` 默认显示隐藏文件并跳过 `.git`。`cd -` 可以切回上一个目录，再运行一次会切回来。交互式 Bash 中 `cp`、`mv` 默认带 `-iv`（覆盖前询问、显示动作），`rm` 默认带 `-i`（删除前询问）；这些别名不影响脚本和 `sudo cp` 等命令。旧的 `~/arch-config/backup-push.sh` 只操作旧仓库，不能用来备份这个裸仓库。
+`cfgtree` 只显示仓库跟踪的配置；普通 `tree` 默认显示隐藏文件并跳过 `.git`。`cd -` 可以切回上一个目录，再运行一次会切回来。交互式 Bash 中 `cp`、`mv` 默认带 `-iv`（覆盖前询问、显示动作），`rm` 默认带 `-i`（删除前询问）；这些别名不影响脚本和 `sudo cp` 等命令。旧仓库的 `backup-push.sh` 不会备份这个裸仓库。
 
 ## 日常命令行工具
 
@@ -34,12 +34,12 @@ Emacs 和 Neovim 配置从旧仓库 `8317e4b` 恢复到 `~/.config/emacs/`、`~/
 
 ## 系统配置
 
-`/etc` 等需要 root 权限的位置仍需保留一份源文件。修改本目录中的源文件后，只重跑对应的脚本；**脚本不会自动执行**：
+`/etc` 等需要 root 权限的位置仍需保留一份源文件。源文件集中在 `~/arch-cfg/`，由家目录裸仓库跟踪；修改后只重跑对应的脚本，**脚本不会自动执行**：
 
 ```sh
-sh ~/.local/share/arch-cfg/privacy/apply-privacy.sh  # 摄像头规则和 WirePlumber 麦克风规则；驱动黑名单需重启生效
-sh ~/.local/share/arch-cfg/keyd/apply-keyd.sh      # 检查三份键位配置、安装 Vial 规则并重启 keyd；先留好鼠标/触摸板
-sh ~/.local/share/arch-cfg/mihomo/apply-mihomo.sh    # 私有配置仍来自 ~/arch-work/xray-config/
+sh ~/arch-cfg/privacy/apply-privacy.sh  # 摄像头规则和 WirePlumber 麦克风规则；驱动黑名单需重启生效
+sh ~/arch-cfg/keyd/apply-keyd.sh        # 检查三份键位配置、安装 Vial 规则并重启 keyd；先留好鼠标/触摸板
+sh ~/arch-cfg/mihomo/apply-mihomo.sh    # 私有配置仍来自 ~/arch-work/xray-config/
 ```
 
-运行前需另行安装所需软件包并准备 Mihomo 私有配置。这些脚本不安装整个系统、不创建用户、不管理密钥。键盘现在使用 keyd；`~/.local/share/arch-cfg/keyd/` 是三份键位文件与 Vial udev 规则的源文件，脚本会短暂重启键盘服务。Vis 和 msi-fan 暂不迁移。
+运行前需另行安装所需软件包并准备 Mihomo 私有配置。这些脚本不安装整个系统、不创建用户、不管理密钥。键盘现在使用 keyd；`~/arch-cfg/keyd/` 是键位与 Vial 规则的源文件。重装笔记在 `~/arch-cfg/arch-iso-install.md`；msi-fan 资料在 `~/arch-cfg/msi-fan/`。Vis 仍是现用配置，但尚未纳入这个裸仓库。
