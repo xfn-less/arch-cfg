@@ -1,25 +1,25 @@
 ;;; -*- lexical-binding: nil; -*-
 (use-package highlight-indent-guides
-  :if (locate-library "highlight-indent-guides")
+  :ensure t
   :config (add-hook 'prog-mode-hook 'highlight-indent-guides-mode)
   )
 
 (use-package google-translate
-  :if (locate-library "google-translate")
+  :ensure t
   :config
   (global-set-key (kbd "C-c t") 'google-translate-smooth-translate)
   (setq google-translate-translation-directions-alist '(("en" . "zh-CN")))
   )
 (use-package google-this
-  :if (locate-library "google-this")
+  :ensure t
   :config (google-this-mode 1)
   (global-set-key (kbd "C-x g") 'google-this-mode-submap))
 
-(use-package alabaster-themes
-  :if (locate-library "alabaster-themes")
-  :config
-  (load-theme 'alabaster-themes-light t)
-  )
+;; (use-package alabaster-themes
+;;   :ensure t
+;;   :config
+;;   (load-theme 'alabaster-themes-light t)
+;;   )
 
 ;; (use-package stimmung-themes
 ;;   :demand t
@@ -33,7 +33,7 @@
 ;; Example configuration for Consult
 
 (use-package consult
-  :if (locate-library "consult")
+  :ensure t
   ;; Replace bindings. Lazily loaded by `use-package'.
   :bind (;; C-c bindings in `mode-specific-map'
          ("C-c M-x" . consult-mode-command)
@@ -139,7 +139,7 @@
 
 ;; Enable Vertico.
 (use-package vertico
-  :if (locate-library "vertico")
+  :ensure t
   :custom
   ;; (vertico-scroll-margin 0) ;; Different scroll margin
   (vertico-count 20) ;; Show more candidates
@@ -167,7 +167,7 @@
 
 ;; Optionally use the `orderless' completion style.
 (use-package orderless
-  :if (locate-library "orderless")
+  :ensure t
   :custom
   ;; Configure a custom style dispatcher (see the Consult wiki)
   ;; (orderless-style-dispatchers '(+orderless-consult-dispatch orderless-affix-dispatch))
@@ -179,7 +179,7 @@
 
 ;; Enable rich annotations using the Marginalia package
 (use-package marginalia
-  :if (locate-library "marginalia")
+  :ensure t
   ;; Bind `marginalia-cycle' locally in the minibuffer.  To make the binding
   ;; available in the *Completions* buffer, add it to the
   ;; `completion-list-mode-map'.
@@ -213,10 +213,10 @@
 ;;   )
 
 (use-package avy
-  :if (locate-library "avy"))
+  :ensure t)
 
 (use-package link-hint
-  :if (locate-library "link-hint")
+  :ensure t
   :config
   (setq browse-url-generic-args '("--target" "window"))
   )
@@ -246,7 +246,7 @@
 ;;; org package
 
 (use-package org-appear
-  :if (locate-library "org-appear")
+  :ensure t
   :commands (org-appear-mode)
   :hook     (org-mode . org-appear-mode)
   :config
@@ -259,7 +259,7 @@
 ;;  :config (cnfonts-mode))
 
 (use-package magit
-  :if (locate-library "magit")
+  :ensure t
   :bind (("C-x g" . magit-status)))
 
 
@@ -342,7 +342,7 @@
 
 
 (use-package web-mode
-  :if (locate-library "web-mode")
+  :ensure t
   :mode ("\\.vue\\'" "\\.html?\\'")
   :config
   (setq web-mode-enable-auto-closing t)
@@ -353,14 +353,14 @@
 
 
 (use-package multiple-cursors
-  :if (locate-library "multiple-cursors")
+  :ensure t
   :bind
   (("C->" . mc/mark-next-like-this)       ;; 选中下一个同名词
    ("C-<" . mc/mark-previous-like-this)   ;; 选中上一个
    ("C-c C-<" . mc/edit-lines)))          ;; 每行行首添加光标
 
 (use-package corfu
-  :if (locate-library "corfu")
+  :ensure t
   :init
   (global-corfu-mode) ;; 全局开启
   (corfu-popupinfo-mode)
@@ -381,7 +381,7 @@
         ))
 
 (use-package cape
-  :if (locate-library "cape")
+  :ensure t
   :init
   (add-to-list 'completion-at-point-functions #'cape-file)
   (add-to-list 'completion-at-point-functions #'cape-dabbrev))
@@ -389,18 +389,20 @@
 (add-hook 'prog-mode-hook #'flymake-mode)
 
 (use-package yasnippet
-  :if (locate-library "yasnippet")
+  :ensure t
   :config
   (yas-global-mode 1))
 (use-package yasnippet-snippets
-  :if (locate-library "yasnippet-snippets"))
+  :ensure t)
+
+(use-package pinyinlib
+  :ensure t
+  :defer t)
 
 (use-package ace-pinyin
-  :if (locate-library "ace-pinyin")
-  )
+  :ensure t)
 (use-package avy-zap
-  :if (locate-library "avy-zap")
-  )
+  :ensure t)
 (defun orderless-regexp-pinyin (str)
   (setf (car str) (pinyinlib-build-regexp-string (car str)))
   str)
@@ -420,12 +422,12 @@
 ;;   (global-set-key (kbd "C-x w") #'elfeed))
 
 (use-package apheleia
-  :if (locate-library "apheleia")
+  :ensure t
   :config
   (apheleia-global-mode +1))
 
 (use-package emmet-mode
-  :if (locate-library "emmet-mode")
+  :ensure t
   :config
   (add-hook 'sgml-mode-hook 'emmet-mode) ;; Auto-start on any markup modes
   (add-hook 'css-mode-hook  'emmet-mode) ;; enable Emmet's css abbreviation.
@@ -433,7 +435,7 @@
 
 
 (use-package dired-sidebar
-  :if (locate-library "dired-sidebar")
+  :ensure t
   :commands (dired-sidebar-toggle-sidebar)
   :init
   (add-hook 'dired-sidebar-mode-hook
@@ -451,7 +453,7 @@
   (setq dired-sidebar-use-custom-font t))
 
 (use-package helpful
-  :if (locate-library "helpful")
+  :ensure t
   :config
   ;; Note that the built-in `describe-function' includes both functions
   ;; and macros. `helpful-function' is functions only, so we provide
@@ -472,7 +474,7 @@
   (global-set-key (kbd "C-h F") #'helpful-function))
 (with-eval-after-load 'hel
   (hel-keymap-set emacs-lisp-mode-map :state 'normal
-    "M" 'helpful-at-point))
+                  "M" 'helpful-at-point))
 
 
 

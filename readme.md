@@ -1,6 +1,6 @@
 # arch-cfg
 
-裸 Git 仓库在 `~/.cfg`，工作区是家目录 `~`，远端是 `git@github.com:xfn-less/arch-cfg.git`。`cfg` 和 `cfgtree` 是 `~/.bashrc` 里的别名。下面带路径的 Git 命令从 `~` 执行，路径都相对于家目录。`status.showUntrackedFiles no` 只是让状态列表不显示未跟踪文件，**并没有忽略它们**。
+裸 Git 仓库在 `~/.cfg`，工作区是家目录 `~`，远端是 `git@github.com:xfn-less/arch-cfg.git`。`cfg` 是 `~/.bashrc` 里的别名。下面带路径的 Git 命令从 `~` 执行，路径都相对于家目录。`status.showUntrackedFiles no` 只是让状态列表不显示未跟踪文件，**并没有忽略它们**。
 
 ## 日常工作流
 
@@ -18,9 +18,11 @@ cfg push
 
 第一次纳入新文件：`cfg add .config/app/config.toml`。临时查看某目录下隐藏的未跟踪文件：`cfg status -uall -- .config/app/`。工作区是整个家目录，**不要使用不带具体路径的 `cfg add .` 或 `cfg add -A`**，以免加入无关文件。
 
+批量暂存固定清单：把相对家目录的文件或文件夹路径逐行写入 `~/arch-cfg/cfg-track.list`（支持 `#` 注释），然后运行 `cfgadd`（函数定义在 `~/.bashrc`，任意目录下均可执行）。它会对清单内所有路径执行 `cfg add`（新文件、修改、删除都会暂存），并打印当前暂存区统计；注意不要加入含缓存、日志等杂物的目录。
+
 移动已跟踪文件用 `cfg mv 旧路径 新路径`，移动和暂存一步完成。如果已经用普通 `mv` 移动，**提交前**执行 `cfg add -A -- 旧路径 新路径`；如果先用了 `cfg add -u` 暂存旧路径的删除，还要 `cfg add 新路径`。若删除已经提交，就另行提交新路径。移动脚本后，记得更新脚本内的相对路径及本文中的命令。
 
-`cfgtree` 只显示仓库跟踪的配置；普通 `tree` 默认显示隐藏文件并跳过 `.git`。`cd -` 可以切回上一个目录，再运行一次会切回来。交互式 Bash 中 `cp`、`mv` 默认带 `-iv`（覆盖前询问、显示动作），`rm` 默认带 `-i`（删除前询问）；这些别名不影响脚本和 `sudo cp` 等命令。旧仓库的 `backup-push.sh` 不会备份这个裸仓库。
+`cfg ls-files` 列出所有已跟踪文件；普通 `tree` 默认显示隐藏文件并跳过 `.git`。`cd -` 可以切回上一个目录，再运行一次会切回来。交互式 Bash 中 `cp`、`mv` 默认带 `-iv`（覆盖前询问、显示动作），`rm` 默认带 `-i`（删除前询问）；这些别名不影响脚本和 `sudo cp` 等命令。旧仓库的 `backup-push.sh` 不会备份这个裸仓库。
 
 ## 日常命令行工具
 

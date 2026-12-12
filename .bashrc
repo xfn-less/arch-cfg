@@ -14,7 +14,7 @@ export PATH
 [[ $- == *i* ]] || return
 
 # 提示符：时间、完整工作目录；\[ \] 不计入光标列宽。
-PS1='\[\e[1m\]\A \w\$ \[\e[0m\]'
+PS1='\[\e[1m\]\A \w \$ \[\e[0m\]'
 
 # Bash 命令补全，以及 fzf 快捷键：Ctrl+T 文件、Alt+C 目录、Ctrl+R 历史。
 . /usr/share/bash-completion/bash_completion
@@ -59,7 +59,25 @@ alias ls2='ls -T -L 2'
 alias ls3='ls -T -L 3'
 alias gl='git clone --depth=1'
 alias cfg='git --git-dir="$HOME/.cfg" --work-tree="$HOME"'
-alias cfgtree='cfg ls-files | tree -aC --fromfile .'
+
+# 批量暂存清单（~/arch-cfg/cfg-track.list）里的文件/文件夹；路径相对家目录，每行一个。
+cfgadd() {
+	local list="$HOME/arch-cfg/cfg-track.list" p
+	local -a paths=()
+	[[ -f $list ]] || { printf 'cfgadd: 清单不存在: %s\n' "$list" >&2; return 1; }
+	while IFS= read -r p || [[ -n $p ]]; do
+		[[ $p =~ ^[[:space:]]*(#|$) ]] && continue
+		if [[ -e $HOME/$p ]]; then
+			paths+=("$HOME/$p")
+		else
+			printf 'cfgadd: 跳过不存在的路径: %s\n' "$p" >&2
+		fi
+	done <"$list"
+	((${#paths[@]})) || { printf 'cfgadd: 清单为空\n'; return 0; }
+	cfg add -- "${paths[@]}" &&
+		printf '\n已暂存清单中的 %d 项，当前暂存区：\n' "${#paths[@]}" &&
+		cfg diff --cached --stat
+}
 
 # 包管理选择器：Tab 多选、Enter 确认、Esc 取消；已装的包标 *。
 # pacs 从官方/archlinuxcn 仓库选包安装，parus 额外包含 AUR。

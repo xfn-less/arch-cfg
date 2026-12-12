@@ -162,7 +162,7 @@
 
 
 ;;; theme
-;; (load-theme 'wombat t)
+(load-theme 'wombat t)
 
 
 (require 'my-package)
