@@ -43,7 +43,7 @@
 
   <windowRules>
     <windowRule identifier="*">
-      <action name="SetDecorations" decorations="none" />
+      <action name="SetDecorations" decorations="border" />
     </windowRule>
   </windowRules>
 </labwc_config>
