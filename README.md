@@ -24,6 +24,8 @@ sh install-desktop.sh
 
 脚本安装桌面程序和字体，再构建并安装 [Fcitx5 墨然原生码表](packages/fcitx5-moran-native/README.md)，最后把 `home/` 复制到家目录。同名文件会被覆盖。手边已有构建好的包时，可以运行 `sh install-desktop.sh /path/to/fcitx5-moran-native.pkg.tar.zst`，跳过构建。
 
+原生包已装好时，可在桌面终端运行 `sh install-desktop.sh --input-only`。这个选项只切换默认中文输入法。若 Fcitx5 正在运行，脚本会等它退出并保存旧设置，再写入新的输入法列表并重启。
+
 `home/` 保存 labwc、Foot、Fcitx5、Bash 和 Readline 设置。Vis 和 Fuzzel 使用默认配置。墨然在仓库里保留原始码表和打包配方，安装后由 Fcitx5 直接使用编译好的码表，运行时无需 Rime 或 Qt WebEngine。
 
 要用齐 Bash 里的命令，再安装 `bash-completion fzf chafa file eza tree fastfetch wl-clipboard openssh`，并按需安装 `paru`。Bash 的 SSH agent 设置使用 `ssh-agent.socket`，重装后可以用 `systemctl --user enable --now ssh-agent.socket` 启用。
