@@ -11,6 +11,12 @@ compression-algorithm = zstd
 swap-priority = 100
 EOF
 sudo systemctl daemon-reload
+
+if [ ! -d "/lib/modules/$(uname -r)" ]; then
+    echo "内核已升级（当前运行 $(uname -r)），配置已写好，重启后自动生效。"
+    exit 0
+fi
+
 sudo systemctl restart systemd-zram-setup@zram0.service
 
 echo '--- zram status ---'
