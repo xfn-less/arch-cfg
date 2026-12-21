@@ -25,7 +25,7 @@ fi
 
 sudo pacman -S --needed labwc foot fuzzel firefox vis vis-lexers \
     fcitx5 libime wlr-randr swayidle swaylock wlopm wlsunset \
-    ttf-inconsolata wqy-microhei
+    ttf-inconsolata wqy-microhei xdg-utils
 
 if [ -z "$package" ]; then
     sudo pacman -S --needed base-devel python libarchive
