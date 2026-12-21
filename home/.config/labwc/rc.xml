@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<labwc_config>
+  <core>
+    <primarySelection>no</primarySelection>
+  </core>
+
+  <theme>
+    <cornerRadius>0</cornerRadius>
+    <dropShadows>yes</dropShadows>
+  </theme>
+
+  <focus>
+    <followMouse>yes</followMouse>
+    <followMouseRequiresMovement>yes</followMouseRequiresMovement>
+  </focus>
+
+  <keyboard>
+    <repeatDelay>200</repeatDelay>
+    <repeatRate>30</repeatRate>
+    <default />
+    <keybind key="W-Space">
+      <action name="Execute" command="fuzzel" />
+    </keybind>
+  </keyboard>
+
+  <libinput>
+    <device category="touchpad">
+      <tap>yes</tap>
+      <disableWhileTyping>yes</disableWhileTyping>
+      <naturalScroll>yes</naturalScroll>
+      <scrollMethod>twofinger</scrollMethod>
+      <scrollFactor>0.85</scrollFactor>
+      <accelProfile>adaptive</accelProfile>
+      <pointerSpeed>0.2</pointerSpeed>
+      <tapButtonMap>lrm</tapButtonMap>
+      <clickMethod>clickfinger</clickMethod>
+      <tapAndDrag>yes</tapAndDrag>
+    </device>
+    <device category="non-touch">
+      <pointerSpeed>0.2</pointerSpeed>
+    </device>
+  </libinput>
+
+  <windowRules>
+    <windowRule identifier="*">
+      <action name="SetDecorations" decorations="none" />
+    </windowRule>
+  </windowRules>
+</labwc_config>

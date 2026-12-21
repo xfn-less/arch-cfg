@@ -1,0 +1,12 @@
+[Default Applications]
+text/html=firefox.desktop
+application/xhtml+xml=firefox.desktop
+x-scheme-handler/http=firefox.desktop
+x-scheme-handler/https=firefox.desktop
+x-scheme-handler/tonsite=io.github.tdesktop_x64.TDesktop.desktop
+x-scheme-handler/ton=io.github.tdesktop_x64.TDesktop.desktop
+x-scheme-handler/mailto=firefox.desktop
+
+[Added Associations]
+x-scheme-handler/tonsite=io.github.tdesktop_x64.TDesktop.desktop;
+x-scheme-handler/ton=io.github.tdesktop_x64.TDesktop.desktop;
