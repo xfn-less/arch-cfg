@@ -1,2 +1,0 @@
-# Allow the active local user to configure the new keyboard with Vial.
-SUBSYSTEM=="hidraw", ATTRS{idVendor}=="3601", ATTRS{idProduct}=="45d4", TAG+="uaccess"
