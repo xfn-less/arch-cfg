@@ -2,6 +2,14 @@
 
 这是 `~/arch-cfg` 下的普通 Git 仓库。从仓库目录直接用 `git`。
 
-此前的一次性安装源和重装笔记保留在 Git 历史及本机归档 `~/.local/state/cfg-archive.57o5vazy/deployed-system-sources/`。这台机器继续使用已部署的键位、设备隐私规则、zram、Mihomo 和风扇控制。
+键位、设备隐私规则、zram、Mihomo 和风扇控制已经部署在这台机器上。重装或需要改变对应设置时，从仓库根目录运行相应脚本即可。
 
-labwc、Foot 和 Fcitx5 直接使用家目录的现用配置。
+| 用途 | 命令 |
+| --- | --- |
+| 键位和 Vial | `sh keyd/apply-keyd.sh` |
+| 摄像头和板载麦克风规则 | `sh privacy/apply-privacy.sh` |
+| zram | `sh zram/apply-zram.sh` |
+| Mihomo 服务 | `sh mihomo/apply-mihomo.sh` |
+| MSI MS-14K2 风扇控制 | `sudo sh msi-fan/install.sh` |
+
+Mihomo 的私有配置需另行准备。完整重装步骤见 [Arch 安装笔记](arch-iso-install.md)。
