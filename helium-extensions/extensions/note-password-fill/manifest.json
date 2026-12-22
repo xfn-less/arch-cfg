@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "笔记填密码",
+  "version": "0.5.14",
+  "permissions": ["activeTab", "scripting"],
+  "host_permissions": ["file:///home/xfn/arch-work/pass.txt"],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "background": {
+    "service_worker": "service-worker.js"
+  },
+  "commands": {
+    "login": {
+      "suggested_key": {
+        "default": "Alt+Shift+U"
+      },
+      "description": "填充当前登录框"
+    },
+    "verification-code": {
+      "suggested_key": {
+        "default": "Alt+Shift+Y"
+      },
+      "description": "填充当前验证码框"
+    }
+  }
+}

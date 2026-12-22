@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<title>笔记填密码</title>
+<style>
+  body {
+    font: 13px system-ui, sans-serif;
+    width: max-content;
+    min-width: 280px;
+    max-width: 720px;
+    box-sizing: border-box;
+    margin: 0;
+    padding: 12px;
+  }
+  h1 { font-size: 14px; overflow-wrap: anywhere; margin: 0 0 8px; }
+  p { overflow-wrap: anywhere; margin: 0 0 8px; }
+  p:empty { display: none; }
+  #accounts { list-style: none; margin: 0; padding: 0; max-height: 470px; overflow-y: auto; }
+  #accounts:focus { outline: none; }
+  #accounts li { display: flex; align-items: baseline; gap: 8px; margin-bottom: 1px; }
+  .record { min-width: 0; font: 12px/1.45 monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #accounts kbd {
+    flex: none;
+    min-width: 1.5em;
+    border-radius: 3px;
+    background: color-mix(in srgb, currentColor 14%, transparent);
+    font: bold 13px/1.25 monospace;
+    text-align: center;
+  }
+  .record button {
+    border: 0;
+    padding: 0;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    white-space: inherit;
+    overflow-wrap: inherit;
+    max-width: 100%;
+    cursor: pointer;
+    text-align: left;
+  }
+  .record button:hover { text-decoration: underline; }
+  #pages:not([hidden]) { display: flex; align-items: center; gap: 8px; margin: 8px 0 0; }
+  #code { margin-top: 8px; font-family: monospace; }
+</style>
+<h1 id="site" hidden></h1>
+<p id="status" role="status"></p>
+<p id="account-hint" hidden></p>
+<ul id="accounts" aria-label="选择账号" tabindex="-1" hidden></ul>
+<nav id="pages" aria-label="账号分页" hidden>
+  <button id="previous">[ 上一页</button>
+  <span id="page-count" aria-live="polite"></span>
+  <button id="next">下一页 ]</button>
+</nav>
+<p id="code" role="status" hidden></p>
+<script src="login.js"></script>
+<script src="totp.js"></script>
+<script src="popup.js"></script>

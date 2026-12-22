@@ -92,3 +92,5 @@ sudo pacman-key --lsign-key farseerfc@archlinux.org
 sudo pacman -Sy archlinuxcn-keyring
 sudo pacman -Su --needed paru
 ```
+
+桌面包和配置见 [恢复日常桌面](README.md#恢复日常桌面)。
