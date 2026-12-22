@@ -37,6 +37,7 @@ local bg = ',back:' .. colors['gruber-darker-bg'] .. ','
 lexers.STYLE_DEFAULT     = bg .. fg
 lexers.STYLE_NOTHING     = bg
 lexers.STYLE_CLASS       = 'fore:' .. colors['gruber-darker-quartz']
+lexers.STYLE_CODE        = 'fore:' .. colors['gruber-darker-niagara']
 lexers.STYLE_COMMENT     = 'fore:' .. colors['gruber-darker-niagara-1'] .. ',italics'
 lexers.STYLE_CONSTANT    = 'fore:' .. colors['gruber-darker-quartz']
 lexers.STYLE_DEFINITION  = 'fore:' .. colors['gruber-darker-yellow']
