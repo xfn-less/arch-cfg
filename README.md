@@ -9,7 +9,8 @@ sudo pacman -S --needed niri alacritty lf fuzzel firefox \
     fcitx5 libime ttf-inconsolata wqy-microhei \
     swayidle swaylock swaybg wlsunset brightnessctl grim slurp swappy wl-clipboard \
     pipewire-pulse wireplumber xdg-desktop-portal-gtk xdg-utils dconf gnome-themes-extra \
-    bash-completion fzf chafa file eza tree fastfetch openssh vis vis-lexers
+    bash-completion fzf chafa file eza tree fastfetch openssh vis vis-lexers \
+    ripgrep zip unzip 7zip
 ```
 
 按 [Fcitx5 墨然原生码表](fcitx5-zrm/README.md) 的说明构建并安装码表包。手边已有包时，直接用 `sudo pacman -U` 安装。
@@ -20,7 +21,7 @@ sudo pacman -S --needed niri alacritty lf fuzzel firefox \
 cp -a home/. "$HOME/"
 ```
 
-`home/` 保存 Niri 和当前壁纸、Alacritty、Fontconfig、Fcitx5、Bash 和 Readline 的设置。`lf`、Fuzzel 和 Vis 使用默认配置。已有桌面会话时，先退出 Fcitx5，再覆盖它的配置，并重新登录。
+`home/` 保存 Niri 和当前壁纸、Alacritty、Fontconfig、Fcitx5、`lf`、Bash 和 Readline 的设置。Fuzzel 和 Vis 使用默认配置。已有桌面会话时，先退出 Fcitx5，再覆盖它的配置，并重新登录。
 
 在 TTY 登录后运行 `niri-session`。**Win+A** 打开 Alacritty，**Win+Enter** 打开 Fuzzel。换电脑时按需调整 Niri 里的屏幕名称、分辨率、缩放和夜间色温位置。
 
