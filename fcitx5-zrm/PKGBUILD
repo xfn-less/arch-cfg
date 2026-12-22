@@ -1,6 +1,6 @@
 pkgname=fcitx5-moran-native
 pkgver=20261219
-pkgrel=2
+pkgrel=3
 pkgdesc='Moran four-key table for the native Fcitx5 table engine'
 arch=('x86_64')
 url='https://github.com/fcitx/fcitx5-chinese-addons'
@@ -16,7 +16,7 @@ source=("https://archive.archlinux.org/packages/f/fcitx5-chinese-addons/$_upstre
 noextract=("$_upstream")
 sha256sums=('5a54af79bd5786ba0e834b29303707fc59c516b62c194d6469d2c334016924f2'
             'f7f39279548ab22c60bbec1c49eabe8aaae4d7ce320949ee1a06e81576293fc8'
-            '93e792174f284d7ace4ecf7f642496d9336f9b09f2bd2633456af311647d0cef'
+            '562bdb23f5525b4c9e4a077d726a1b42f1c773f9c362806cc1307d916e6f8cad'
             '13778cc488fcdfd30e6865d1152d56f9acf49887b348dc6867824f8a3e55cf77')
 
 build() {
