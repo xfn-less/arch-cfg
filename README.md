@@ -15,21 +15,23 @@ sudo pacman -S --needed niri alacritty lf fuzzel firefox \
 
 按 [Fcitx5 墨然原生码表](fcitx5-zrm/README.md) 的说明构建并安装码表包。手边已有包时，直接用 `sudo pacman -U` 安装。
 
-首次启动 Niri 前，将 [home/](home/) 中需要的文件复制到家目录。全量复制会覆盖同名文件。
+首次启动 Niri 前，按目录复制所需配置。以下命令会覆盖同名文件。
 
 ```sh
-cp -a home/. "$HOME/"
+mkdir -p "$HOME/.config"
+cp -a alacritty fcitx5 fontconfig lf niri "$HOME/.config/"
+cp -a bash/.bashrc bash/.inputrc "$HOME/"
 ```
 
-`home/` 保存 Niri 和当前壁纸、Alacritty、Fontconfig、Fcitx5、`lf`、Bash 和 Readline 的设置。Fuzzel 和 Vis 使用默认配置。已有桌面会话时，先退出 Fcitx5，再覆盖它的配置，并重新登录。
+需要沿用 Git 身份和设置时，一并复制 [bash/.gitconfig](bash/.gitconfig) 到家目录。Fuzzel 和 Vis 使用默认配置。已有桌面会话时，先退出 Fcitx5，再覆盖它的配置，并重新登录。
 
 在 TTY 登录后运行 `niri-session`。**Win+A** 打开 Alacritty，**Win+Enter** 打开 Fuzzel。换电脑时按需调整 Niri 里的屏幕名称、分辨率、缩放和夜间色温位置。
 
 Cool Retro Term 可按需装作备用。Niri 里的 Helium、Emacs 和 64Gram 快捷键分别对应 `helium-browser-bin`、`emacs-wayland` 和 `64gram-desktop-bin`。需要 Bash 里的 SSH agent 时，运行 `systemctl --user enable --now ssh-agent.socket`。
 
-用 Helium 时，把仓库根目录的 [helium-browser-flags.conf](helium-browser-flags.conf) 复制到 `~/.config/`。Helium 启动时会自动加载[笔记填密码插件](helium-extensions/extensions/note-password-fill/)。仓库移动后，更新配置里的绝对路径。
+用 Helium 时，把 [helium/helium-browser-flags.conf](helium/helium-browser-flags.conf) 复制到 `~/.config/`。Helium 启动时会自动加载[笔记填密码插件](helium/note-password-fill/)。仓库移动后，更新配置里的绝对路径。
 
-Git 身份、浏览器资料、SSH 密钥，以及依赖本机脚本的 `xray-backup` 定时器需另行恢复。
+浏览器资料、SSH 密钥，以及依赖本机脚本的 `xray-backup` 定时器需另行恢复。
 
 ## 机器设置
 

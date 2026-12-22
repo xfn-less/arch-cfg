@@ -1,0 +1,6 @@
+[user]
+	name = less
+	email = less@less
+[status]
+	short = true
+	branch = true
