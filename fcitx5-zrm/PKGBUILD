@@ -1,5 +1,5 @@
 pkgname=fcitx5-moran-native
-pkgver=20261001
+pkgver=20261219
 pkgrel=1
 pkgdesc='Moran four-key table for the native Fcitx5 table engine'
 arch=('x86_64')
@@ -12,17 +12,16 @@ options=('!strip' '!debug')
 
 _upstream='fcitx5-chinese-addons-5.1.16-1-x86_64.pkg.tar.zst'
 source=("https://archive.archlinux.org/packages/f/fcitx5-chinese-addons/$_upstream"
-        'convert.py' 'moran-native.conf' 'moran_fixed_simp.dict.yaml' 'moran_fixed.symbols.dict.yaml')
+        'convert.py' 'moran-native.conf' 'moran_fixed_simp.dict.yaml')
 noextract=("$_upstream")
 sha256sums=('5a54af79bd5786ba0e834b29303707fc59c516b62c194d6469d2c334016924f2'
             'f7f39279548ab22c60bbec1c49eabe8aaae4d7ce320949ee1a06e81576293fc8'
             'e112f4a52bd9917e665910db47cc1adb79c96842b046c21b358c34f03e61889f'
-            '1cb3a86f15a8905a085c62206a060b5cf88eaa44f259f563c38044cde42f99c5'
-            '13a157cb468d125501dcf99286897075c4ca5fc1849833cc8e5de466f03e1a97')
+            '13778cc488fcdfd30e6865d1152d56f9acf49887b348dc6867824f8a3e55cf77')
 
 build() {
     python "$srcdir/convert.py" "$srcdir/moran.txt" \
-        "$srcdir/moran_fixed_simp.dict.yaml" "$srcdir/moran_fixed.symbols.dict.yaml"
+        "$srcdir/moran_fixed_simp.dict.yaml"
     libime_tabledict "$srcdir/moran.txt" "$srcdir/moran-native.main.dict"
 }
 
@@ -39,6 +38,6 @@ package() {
     install -Dm644 "$srcdir/moran-native.conf" "$pkgdir/usr/share/fcitx5/inputmethod/moran-native.conf"
     install -Dm644 "$srcdir/moran-native.main.dict" "$pkgdir/usr/share/fcitx5/table/moran-native.main.dict"
     install -d "$pkgdir/usr/share/doc/$pkgname"
-    install -m644 "$srcdir/moran_fixed_simp.dict.yaml" "$srcdir/moran_fixed.symbols.dict.yaml" \
+    install -m644 "$srcdir/moran_fixed_simp.dict.yaml" \
         "$pkgdir/usr/share/doc/$pkgname/"
 }
