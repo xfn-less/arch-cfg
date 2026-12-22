@@ -19,11 +19,13 @@ sudo pacman -S --needed niri alacritty lf fuzzel firefox \
 
 ```sh
 mkdir -p "$HOME/.config"
-cp -a alacritty fcitx5 fontconfig lf niri "$HOME/.config/"
+cp -a alacritty fcitx5 fontconfig lf niri vis "$HOME/.config/"
 cp -a bash/.bashrc bash/.inputrc "$HOME/"
 ```
 
-需要沿用 Git 身份和设置时，一并复制 [bash/.gitconfig](bash/.gitconfig) 到家目录。Fuzzel 和 Vis 使用默认配置。已有桌面会话时，先退出 Fcitx5，再覆盖它的配置，并重新登录。
+需要沿用 Git 身份和设置时，一并复制 [bash/.gitconfig](bash/.gitconfig) 到家目录。Fuzzel 使用默认配置。已有桌面会话时，先退出 Fcitx5，再覆盖它的配置，并重新登录。
+
+Vis 的配置包括系统剪贴板和手动格式化。普通模式下按 `=` 格式化当前文件，前端文件按需安装 `biome`，Go 文件使用 `go` 包里的 `gofmt`。
 
 在 TTY 登录后运行 `niri-session`。**Win+A** 打开 Alacritty，**Win+Enter** 打开 Fuzzel。换电脑时按需调整 Niri 里的屏幕名称、分辨率、缩放和夜间色温位置。
 
