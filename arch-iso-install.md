@@ -15,7 +15,7 @@ mount --mkdir /dev/nvme0n1p1 /mnt/boot
 默认内核用 `linux-zen`；需要时可额外装 `linux` 作回退。
 
 ```sh
-pacstrap -K /mnt base base-devel linux-zen linux-firmware-intel intel-ucode intel-media-driver sof-firmware networkmanager vis-lexers
+pacstrap -K /mnt base base-devel linux-zen linux-firmware-intel intel-ucode intel-media-driver sof-firmware networkmanager
 genfstab -U /mnt > /mnt/etc/fstab
 arch-chroot /mnt
 ```

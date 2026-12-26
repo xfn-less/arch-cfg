@@ -50,7 +50,7 @@ alias cp='cp -iv'
 alias mv='mv -iv'
 alias rm='rm -i'
 # 显示隐藏文件，但不展开 Git 元数据目录。
-alias tree='tree -a -I .git'
+alias tree='eza -a -T -I .git'
 
 # 日常列表显示隐藏文件、目录优先，跳过 .git；eza 的 -T/-R 可递归显示。
 alias ls='eza -a -I .git --group-directories-first'
@@ -60,9 +60,11 @@ alias ls3='ls -T -L 3'
 alias gl='git clone --depth=1'
 
 # 包管理选择器：Tab 多选、Enter 确认、Esc 取消；已装的包标 *。
-# pacs 从官方/archlinuxcn 仓库选包安装，parus 额外包含 AUR。
-pacs() {
-	pacman -Sl core extra multilib archlinuxcn |
+# pacs 列出已配置的仓库，parus 也列出 AUR。
+_pac_select() {
+	local manager=$1
+	shift
+	"$manager" -Sl |
 		awk '{
 			r = $1
 			if (r == "core") r = "co"
@@ -72,27 +74,13 @@ pacs() {
 			mark = ($NF == "[installed]") ? "*" : " "
 			printf "%-3s %s %s\n", r, $2, mark
 		}' |
-		fzf -m --preview 'pacman -Si {2}' |
+		fzf -m --preview "$manager -Si {2}" |
 		awk '{print $2}' |
-		xargs -r -o sudo pacman -S --needed --
+		xargs -r -o "$@" -S --needed --
 }
 
-parus() {
-	# paru -Sl 已含 aur；不要再拼 -Sla，否则 AUR 整表翻倍
-	paru -Sl |
-		awk '{
-			r = $1
-			if (r == "core") r = "co"
-			else if (r == "extra") r = "ex"
-			else if (r == "archlinuxcn") r = "cn"
-			else if (r == "multilib") r = "ml"
-			mark = ($NF == "[installed]") ? "*" : " "
-			printf "%-3s %s %s\n", r, $2, mark
-		}' |
-		fzf -m --preview 'paru -Si {2}' |
-		awk '{print $2}' |
-		xargs -r -o paru -S --needed --
-}
+pacs() { _pac_select pacman sudo pacman; }
+parus() { _pac_select paru paru; }
 
 # 删除包：pacr 只列显式安装的包，paca 列所有已装包；paco 清理孤儿。
 alias pacr='pacman -Qqe | fzf -m --preview "pacman -Qi {1}" | xargs -r -o sudo pacman -Rns --'

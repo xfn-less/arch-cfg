@@ -83,6 +83,7 @@ spawn-sh-at-startup "swaybg -i \"${XDG_CONFIG_HOME:-$HOME/.config}/niri/bg.jpg\"
 spawn-at-startup "fcitx5"
 spawn-at-startup "alacritty"
 spawn-at-startup "wlsunset" "-l" "20" "-L" "100"
+spawn-at-startup "wl-clip-persist" "--clipboard" "regular" "--selection-size-limit" "10485760"
 
 binds {
     Mod+escape repeat=false { spawn-sh "swaylock -f -u -c 000001 && niri msg action power-off-monitors"; }
